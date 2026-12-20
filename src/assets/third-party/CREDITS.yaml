@@ -1,0 +1,27 @@
+# Files in this folder were made by other people and are NOT covered
+# by this repository's MIT License. Each entry lists its own licence.
+
+# - id: path/filename.ext
+#   type: image, video, font, etc.
+#   title: Name of the asset
+#   author: Author's name
+#   source: Where I got the image from
+#   licence: License Used
+#   licenceUrl: Link to the license
+#   changes: Any changes made to the file
+
+- id: fonts/instrument-serif
+  type: font
+  title: Instrument Serif
+  author: Rodrigo Fuenzalida and Jordan Egstad, for Instrument
+  source: https://github.com/Instrument/instrument-serif
+  licence: SIL OFL 1.1
+  licenceUrl: https://openfontlicense.org
+
+- id: fonts/instrument-sans
+  type: font
+  title: Instrument Sans
+  author: Rodrigo Fuenzalida and Jordan Egstad, for Instrument
+  source: https://github.com/Instrument/instrument-sans
+  licence: SIL OFL 1.1
+  licenceUrl: https://openfontlicense.org
