@@ -1,0 +1,34 @@
+---
+import type { ComponentProps } from "astro/types";
+import BaseHead from "@components/BaseHead.astro";
+import Navbar from "@components/Navbar.astro";
+
+type Props = ComponentProps<typeof BaseHead>;
+---
+
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <BaseHead {...Astro.props} />
+    </head>
+    <body class="body">
+        <Navbar />
+        <div class="content">
+            <slot />
+        </div>
+    </body>
+
+    <style lang="scss">
+        .body {
+            min-height: 100vh;
+            max-width: min(100% - $gutter * 2, #{$content-width});
+            margin-inline: auto;
+        }
+
+        .content {
+            // max-width: $max-content-width-with-padding;
+            // padding-inline: $min-content-width-padding-inline;
+            // margin-inline: auto;
+        }
+    </style>
+</html>

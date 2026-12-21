@@ -1,0 +1,57 @@
+---
+import Link from "@components/Link.astro";
+
+const socialLinks = [
+    { name: "X", href: "https://x.com/morganj_cy" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/in/morganjon-es" },
+    { name: "GitHub", href: "https://github.com/morganj-cy" },
+];
+---
+
+<nav class="nav">
+    <div class="name">Morgan Jones</div>
+    <div class="socialLinks">
+        {socialLinks.map(({ name, href }) => (
+            <div class="socialLinkContainer">
+                <Link
+                    {href}
+                    className="socialLink"
+                    font="serif"
+                    noSymbol
+                    monochrome
+                    noUnderline
+                >
+                    {name}
+                </Link>
+            </div>
+        ))}
+    </div>
+</nav>
+
+<style lang="scss">
+    .nav {
+        display: grid;
+        grid-template-columns: auto auto;
+        min-height: 3.1em;
+    }
+
+    .socialLinks {
+        display: flex;
+        justify-self: flex-end;
+    }
+
+    .socialLink {
+        display: block;
+        padding: 0.55em 0.5em;
+    }
+
+    .name {
+        font-family: $instrument-serif;
+        font-size: 1.33em;
+    }
+
+    .name,
+    .socialLinks {
+        align-self: center;
+    }
+</style>

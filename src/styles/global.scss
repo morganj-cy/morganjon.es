@@ -1,0 +1,73 @@
+@use "vars" as *;
+@import "./fonts.css";
+
+*,
+*::before,
+*::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 112.5%;
+}
+
+body {
+    font-family: $instrument-sans;
+    background-color: $background;
+    color: $foreground;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.15;
+    margin-block: 0 0.3em;
+}
+
+* + :is(h1, h2, h3, h4, h5, h6) {
+    margin-block-start: 1.25em;
+}
+
+// Unchanged
+h1 {
+    font-family: $instrument-serif;
+    font-size: 2.5em;
+    font-weight: 400;
+}
+
+h2 {
+    font-family: $instrument-serif;
+    font-size: 1.75em;
+    font-weight: 400;
+}
+
+h3 {
+    font-family: $instrument-sans;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+h4,
+h5,
+h6 {
+    font-family: $instrument-sans;
+    font-size: 1em;
+    font-weight: 600;
+}
+
+// Make animations effectively zero for people who want none
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

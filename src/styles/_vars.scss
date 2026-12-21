@@ -1,0 +1,22 @@
+@use "sass:math";
+
+@function rem($px) {
+    @return math.div($px, 18) * 1rem;
+}
+
+$instrument-sans: var(--font-instrument-sans);
+$instrument-serif: var(--font-instrument-serif);
+
+$black: #0f0f0f;
+$white: #fafafa;
+$accent-dark: #7ef59f;
+$accent-light: #3a7d4d;
+
+$accent: light-dark($accent-light, $accent-dark);
+$background: light-dark($white, $black);
+$foreground: light-dark($black, $white);
+
+$content-width: 65ch;
+$gutter-min: 1rem;
+$gutter-max: 1.5rem;
+$gutter: clamp(#{$gutter-min}, 5vw, #{$gutter-max});
