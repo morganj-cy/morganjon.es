@@ -1,0 +1,685 @@
+---
+id: formatting
+title: Typography & Formatting
+description: ChatGPT wrote this. I couldn't get it to be normal and just write a bunch of elements for me to text. It wanted a thesis. I can't be bothered fighting it.
+published: 2026-12-23
+updated: 2026-12-23
+tags: [design, development, meta]
+kind: blog
+draft: false
+cover:
+  src: /src/assets/own/TEST_BANNER.png
+  alt: Morgan Jones written in black on a white background
+---
+
+
+
+import CopyButton from "@components/CopyButton.astro";
+
+This article serves as a living reference for the typography, formatting and components used throughout this website. It also provides a convenient way to test how different elements behave across devices, screen sizes and colour schemes.
+
+If you're exploring the site while it's under construction, feel free to have a look around.
+
+## Typography
+
+Good typography plays an important role in how we experience written content. The relationship between typefaces, line lengths, spacing and hierarchy can make a considerable difference to the readability of an article.
+
+This is a standard paragraph. It contains enough text to demonstrate how longer passages wrap across multiple lines, how individual words are spaced and how consecutive paragraphs interact with one another.
+
+This is another paragraph, separated from the previous one by a single blank line.
+
+### Heading Level Three
+
+Headings introduce new sections and establish a visual hierarchy within an article.
+
+#### Heading Level Four
+
+Smaller headings can be used to divide more detailed sections into individual topics.
+
+##### Heading Level Five
+
+Occasionally, a greater level of nesting may be necessary.
+
+###### Heading Level Six
+
+This is the smallest available heading level.
+
+### An example of a considerably longer heading that should wrap across multiple lines on smaller displays
+
+Longer headings provide a useful opportunity to examine line balancing, vertical spacing and how typography responds to different viewport widths.
+
+## Inline Formatting
+
+Text can be formatted in a variety of ways depending on its purpose.
+
+- **Bold text** draws attention to important information.
+- *Italic text* provides emphasis.
+- ***Bold and italic text*** combines both styles.
+- ~~Strikethrough text~~ indicates removed or outdated information.
+- `Inline code` represents technical terms and short snippets.
+- <mark>Highlighted text</mark> draws attention to a particular passage.
+- <u>Underlined text</u> provides additional visual distinction.
+- <small>Small text</small> can be used for supplementary information.
+
+Superscript and subscript are useful for mathematical and scientific notation, such as x<sup>2</sup> and H<sub>2</sub>O.
+
+Keyboard shortcuts can also be represented using dedicated elements, such as <kbd>⌘</kbd> + <kbd>C</kbd> to copy and <kbd>⌘</kbd> + <kbd>V</kbd> to paste.
+
+### Punctuation and Special Characters
+
+“Double quotation marks”, ‘single quotation marks’, apostrophes, ellipses… and em dashes — each contribute to the rhythm of a sentence.
+
+A selection of additional characters can be found below.
+
+© ® ™ £ € $ ¥ ± × ÷ ≠ ≈ ≤ ≥ → ← ↑ ↓ ↗︎ ∞ °
+
+### Line Breaks
+
+The following lines are separated by explicit line breaks.
+
+North Wales  
+United Kingdom  
+Europe
+
+## Links
+
+Links can point to other areas of this website, such as my [Blog](/blog), [Notes](/note) and [Contact](/contact) pages.
+
+They can also direct readers to external resources, such as [Astro](https://astro.build), [MDN Web Docs](https://developer.mozilla.org/) and [GitHub](https://github.com).
+
+[This is an intentionally long external link designed to demonstrate how the underline, highlight animation and external link icon behave when a link spans multiple lines.](https://github.com/morganj-cy)
+
+You can also [send me an email](mailto:hello@morganjon.es) or [jump directly to the tables section](#tables).
+
+Reference-style links are supported too, such as the [MDX documentation][mdx].
+
+[mdx]: https://mdxjs.com/
+
+## Lists
+
+### Unordered Lists
+
+- Design
+- Development
+- Photography
+- Writing
+
+### Ordered Lists
+
+1. Identify the problem.
+2. Explore potential solutions.
+3. Develop a prototype.
+4. Test the implementation.
+5. Refine the experience.
+
+### Nested Lists
+
+- Design
+  - User interface design
+  - Interaction design
+    - Transitions
+    - Animations
+    - Visual feedback
+  - Typography
+- Development
+  - Front-end development
+    - HTML
+    - SCSS
+    - TypeScript
+  - Back-end development
+- Writing
+  - Blog posts
+  - Personal notes
+
+### Mixed Lists
+
+1. Prepare the project.
+   - Gather requirements.
+   - Identify dependencies.
+2. Implement the design.
+   - Create reusable components.
+   - Apply global styles.
+3. Review the result.
+   - Test across different screen sizes.
+   - Check keyboard navigation.
+   - Verify both colour schemes.
+
+### Multi-line Lists
+
+- A short list item.
+- A considerably longer list item intended to wrap across multiple lines, demonstrating how subsequent lines align with the beginning of the text and maintain a consistent distance from the bullet point.
+- Another short list item.
+
+### Task Lists
+
+- [x] Establish the visual identity.
+- [x] Implement the primary navigation.
+- [x] Introduce RSS feeds.
+- [ ] Complete the remaining pages.
+- [ ] Review accessibility.
+- [ ] Publish the finished website.
+
+### Definition Lists
+
+<dl>
+    <dt>Typography</dt>
+    <dd>The arrangement and presentation of written language.</dd>
+
+    <dt>Hierarchy</dt>
+    <dd>The organisation of information according to its importance.</dd>
+
+    <dt>Whitespace</dt>
+    <dd>The space between individual elements within a composition.</dd>
+</dl>
+
+## Blockquotes
+
+Blockquotes provide a way to distinguish quoted passages from the surrounding text.
+
+> Good design is as little design as possible.
+>
+> — Dieter Rams
+
+They can also contain multiple paragraphs.
+
+> A website is rarely experienced under identical conditions by two different people.
+>
+> Screen sizes, input methods, accessibility preferences and environmental conditions all influence how an interface is perceived.
+
+### Nested Blockquotes
+
+> This is the first level of a blockquote.
+>
+> > This is a nested blockquote.
+> >
+> > > This is a third level of quotation.
+>
+> The original quotation continues here.
+
+### Formatted Blockquotes
+
+> **A note on accessibility**
+>
+> Interfaces should remain usable regardless of how someone chooses to interact with them.
+>
+> - Support keyboard navigation.
+> - Respect reduced motion preferences.
+> - Maintain sufficient colour contrast.
+>
+> Further information is available through the [Web Accessibility Initiative](https://www.w3.org/WAI/).
+
+## Horizontal Rules
+
+Horizontal rules provide a visual separation between distinct sections of an article.
+
+---
+
+Content can continue beneath the divider without introducing another heading.
+
+---
+
+## Code
+
+Inline code is useful when discussing individual properties such as `display`, `background-color` and `grid-template-columns`, or elements such as `<article>` and `<section>`.
+
+Longer examples can be presented using fenced code blocks.
+
+### HTML
+
+```html
+<article>
+    <header>
+        <h1>Typography &amp; Formatting</h1>
+        <time datetime="2026-12-23">
+            23 December 2026
+        </time>
+    </header>
+
+    <p>An introduction to the article.</p>
+</article>
+```
+
+### SCSS
+
+```scss
+.article {
+    display: grid;
+    gap: 1em;
+
+    color: $foreground;
+    background-color: $background;
+
+    h2 {
+        font-family: $instrument-serif;
+        font-weight: 400;
+    }
+
+    a {
+        color: $accent;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+```
+
+### TypeScript
+
+```ts
+interface Post {
+    title: string;
+    published: Date;
+    draft: boolean;
+    tags: string[];
+}
+
+function getPublishedPosts(posts: Post[]): Post[] {
+    return posts
+        .filter((post) => !post.draft)
+        .sort(
+            (a, b) =>
+                b.published.getTime() - a.published.getTime(),
+        );
+}
+```
+
+### Astro
+
+```astro
+---
+import { getCollection } from "astro:content";
+
+const posts = await getCollection(
+    "blog",
+    ({ data }) => !data.draft,
+);
+---
+
+<ul>
+    {posts.map((post) => (
+        <li>
+            <a href={`/blog/${post.id}`}>
+                {post.data.title}
+            </a>
+        </li>
+    ))}
+</ul>
+```
+
+### Swift
+
+```swift
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("Morgan Jones")
+                .font(.largeTitle)
+
+            Text("Designer & Developer")
+                .foregroundStyle(.secondary)
+        }
+        .padding()
+    }
+}
+```
+
+### Python
+
+```python
+def reading_time(text: str, wpm: int = 200) -> int:
+    words = len(text.split())
+    return max(1, (words + wpm - 1) // wpm)
+```
+
+### JSON
+
+```json
+{
+    "name": "Morgan Jones",
+    "role": "Designer & Developer",
+    "location": "North Wales",
+    "interests": [
+        "Design",
+        "Development",
+        "Writing"
+    ]
+}
+```
+
+### Shell
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
+
+### Diff
+
+```diff
+- const draft = true;
++ const draft = false;
+```
+
+### Plain Text
+
+```text
+src/
+├── assets/
+├── components/
+│   ├── Link.astro
+│   └── CopyButton.astro
+├── content/
+├── pages/
+│   ├── blog/
+│   ├── note/
+│   └── index.astro
+└── styles/
+    └── global.scss
+```
+
+### Long Lines
+
+The following example intentionally exceeds the width of the article to demonstrate horizontal scrolling within code blocks.
+
+```ts
+const description = "An exceptionally long line of code intended to demonstrate how the website handles horizontal overflow without affecting the width or positioning of the surrounding article.";
+```
+
+### Escaped Markdown
+
+Markdown syntax can itself be displayed within a code block.
+
+```md
+## Heading
+
+This is **bold**, this is *italic* and this is `inline code`.
+
+[Visit my website](https://morganjon.es)
+```
+
+## Tables
+
+Tables provide a structured way to present and compare information.
+
+### Standard Table
+
+| Language | Purpose |
+| --- | --- |
+| HTML | Structure |
+| CSS | Presentation |
+| JavaScript | Interactivity |
+| TypeScript | Static typing |
+| Markdown | Written content |
+
+### Column Alignment
+
+| Left aligned | Centre aligned | Right aligned |
+| :--- | :---: | ---: |
+| Small | S | £12.00 |
+| Medium | M | £16.00 |
+| Large | L | £20.00 |
+| Extra Large | XL | £24.00 |
+
+### Formatted Table
+
+| Element | Syntax | Result |
+| --- | --- | --- |
+| Bold | `**Text**` | **Text** |
+| Italic | `*Text*` | *Text* |
+| Strikethrough | `~~Text~~` | ~~Text~~ |
+| Code | `` `Text` `` | `Text` |
+| Link | `[Blog](/blog)` | [Blog](/blog) |
+
+### Wide Table
+
+This table intentionally contains a larger number of columns to demonstrate how tabular content behaves on smaller screens.
+
+| Platform | Language | Framework | Package Manager | Development Environment | Primary Operating System |
+| --- | --- | --- | --- | --- | --- |
+| Web | TypeScript | Astro | npm | Visual Studio Code | macOS |
+| iPhone | Swift | SwiftUI | Swift Package Manager | Xcode | macOS |
+| Android | Kotlin | Jetpack Compose | Gradle | Android Studio | Windows |
+| Server | Swift | Vapor | Swift Package Manager | Xcode | Linux |
+
+### Empty Cells
+
+| Name | Description | Status |
+| --- | --- | --- |
+| Blog | Long-form writing | Available |
+| Notes | | Available |
+| Projects | Selected work | |
+| Contact | | |
+
+## Images
+
+Images can be embedded within an article alongside the surrounding written content.
+
+![Morgan Jones written on a white background](/src/assets/own/TEST_BANNER.png)
+
+The paragraph following an image demonstrates the spacing between visual and written content.
+
+### Figures and Captions
+
+<figure>
+    <img
+        src="/src/assets/own/TEST_BANNER.png"
+        alt="Morgan Jones written on a white background"
+        loading="lazy"
+    />
+    <figcaption>
+        An example of an image accompanied by a descriptive caption.
+    </figcaption>
+</figure>
+
+## Interactive Elements
+
+MDX allows interactive components to be embedded directly within written content.
+
+### Copy Buttons
+
+The following button copies my email address to your clipboard.
+
+<CopyButton
+    toCopy="hello@morganjon.es"
+    ariaLabel="Copy my email address"
+/>
+
+### Collapsible Content
+
+<details>
+    <summary>What is MDX?</summary>
+
+    MDX combines Markdown with JSX, allowing components and expressions
+    to be included directly within written content.
+
+    It is particularly useful for technical articles, interactive
+    demonstrations and custom layouts.
+</details>
+
+<details>
+    <summary>Can collapsible sections contain formatted content?</summary>
+
+    Yes. These sections can contain **formatted text**, links and lists.
+
+    - Standard Markdown
+    - Embedded components
+    - Code examples
+
+    ```ts
+    const expanded = true;
+    ```
+</details>
+
+### Progress Indicators
+
+<progress value="65" max="100">65%</progress>
+
+The progress indicator above represents a completion value of 65%.
+
+### Data Meters
+
+<meter min="0" max="100" low="25" high="80" value="72">
+    72%
+</meter>
+
+### Form Elements
+
+The following controls are included for visual testing. No information is submitted or stored.
+
+<fieldset>
+    <legend>Display preferences</legend>
+
+    <label>
+        <input type="checkbox" />
+        Enable notifications
+    </label>
+
+    <br />
+
+    <label>
+        <input type="radio" name="theme-example" value="light" />
+        Light
+    </label>
+
+    <label>
+        <input type="radio" name="theme-example" value="dark" />
+        Dark
+    </label>
+
+    <br />
+
+    <label>
+        Preferred language
+        <select>
+            <option>English</option>
+            <option>Welsh</option>
+            <option>French</option>
+        </select>
+    </label>
+
+    <br />
+
+    <label>
+        Example text
+        <input type="text" placeholder="Enter some text" />
+    </label>
+
+    <br />
+
+    <textarea
+        rows="4"
+        placeholder="Write something here"
+        aria-label="Example multi-line text"
+    />
+
+    <br />
+
+    <button type="button" disabled>
+        Disabled button
+    </button>
+</fieldset>
+
+## MDX Expressions
+
+JavaScript expressions can be evaluated directly within an MDX document.
+
+For example, the result of multiplying 12 by 8 is **{12 * 8}**.
+
+The following list is generated programmatically from an array.
+
+<ul>
+    {["Design", "Development", "Writing"].map((interest) => (
+        <li>{interest}</li>
+    ))}
+</ul>
+
+Expressions can also be used to format numerical values, such as **{new Intl.NumberFormat("en-GB").format(1234567)}**.
+
+## Additional HTML Elements
+
+### Abbreviations
+
+<abbr title="HyperText Markup Language">HTML</abbr> and <abbr title="Cascading Style Sheets">CSS</abbr> are fundamental technologies of the web.
+
+### Dates and Times
+
+This article was published on <time datetime="2026-12-23">23 December 2026</time>.
+
+### Insertions and Deletions
+
+The original design used a <del>blue</del> <ins>green</ins> accent colour.
+
+### Inline Quotations
+
+The phrase <q>form follows function</q> is frequently associated with discussions of design.
+
+### Text Direction
+
+English is written from left to right.
+
+<p dir="rtl" lang="ar">
+    مرحباً بالعالم
+</p>
+
+### International Characters
+
+- English — Hello, world!
+- Cymraeg — Helo, fyd!
+- Français — Bonjour le monde !
+- Español — ¡Hola, mundo!
+- Deutsch — Hallo Welt!
+- 日本語 — こんにちは世界！
+- 한국어 — 안녕하세요!
+- 中文 — 你好，世界！
+
+### Emoji
+
+👋 💚 🏴󠁧󠁢󠁷󠁬󠁳󠁿 🧑‍💻 🎨 📷 ✨
+
+## Responsive Layout
+
+The following examples are intended to identify potential issues with text wrapping and horizontal overflow.
+
+### Long Words
+
+Pneumonoultramicroscopicsilicovolcanoconiosis
+
+Antidisestablishmentarianism
+
+### Unbroken Strings
+
+abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
+
+### Long URLs
+
+[https://morganjon.es/blog/an-example-of-an-exceptionally-long-address-with-several-individual-sections-and-query-parameters?example=true&language=en-GB](https://morganjon.es/)
+
+### Consecutive Headings
+
+#### A secondary heading
+
+##### A smaller heading
+
+This paragraph immediately follows several consecutive headings, providing an opportunity to examine their relative spacing.
+
+## Footnotes
+
+Footnotes allow supplementary information to be included without interrupting the flow of an article.[^1]
+
+They can also contain longer explanations,[^2] and the same footnote can be referenced more than once.[^1]
+
+## Closing Thoughts
+
+This page will evolve alongside the website. As new components, formatting options and interactive elements are introduced, examples will be added here to help maintain a consistent reading experience.
+
+If you encounter anything that looks unusual or doesn't behave as expected, I'd appreciate it if you could [let me know](/contact).
+
+[^1]: This is an example of a short footnote.
+
+[^2]: This is a longer footnote containing **formatted text**, `inline code` and an [external reference](https://mdxjs.com/).
