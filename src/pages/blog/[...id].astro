@@ -1,0 +1,20 @@
+---
+import PostLayout from "@components/PostLayout.astro";
+import { getPosts } from "@utils/getPosts";
+
+export async function getStaticPaths() {
+    const posts = await getPosts("blog");
+
+    return posts.map((post) => ({
+        params: { id: post.id },
+        props: { post },
+    }));
+}
+
+const { post } = Astro.props;
+---
+
+<PostLayout
+    head={{ title: post.data.title, description: post.data.description }}
+    {post}
+/>

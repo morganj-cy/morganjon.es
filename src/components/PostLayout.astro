@@ -1,0 +1,58 @@
+---
+import Figure from "@components/Figure.astro";
+import Link from "@components/Link.astro";
+import MainLayout from "@components/MainLayout.astro";
+import { render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import type { ComponentProps } from "astro/types";
+import PostReadTime from "./PostReadTime.astro";
+import { formatDate } from "@utils/formatDate";
+
+interface Props {
+    post: CollectionEntry<"blog">;
+    head: ComponentProps<typeof MainLayout>;
+}
+
+const { head, post } = Astro.props;
+const { updated, published } = post.data;
+const { Content } = await render(post);
+---
+
+<MainLayout {...head}>
+    <article class="prose full">
+        <header class="postHeader">
+            <div class="kicker">
+                <div class="publishDate">
+                    {formatDate(published)}{" "}
+                    {updated ? (
+                        <i>{`(Updated ${formatDate(updated)})`}</i>
+                    ) : undefined}
+                </div>
+                <div class="desktop">
+                    <PostReadTime body={post.body!} right long />
+                </div>
+                <div class="mobile">
+                    <PostReadTime body={post.body!} left short />
+                </div>
+            </div>
+            <h1>{post.data.title}</h1>
+        </header>
+        <Figure
+            width="breakout"
+            src={post.data.cover.src}
+            alt={post.data.cover.alt}
+        />
+        <Content components={{ a: Link }} />
+    </article>
+</MainLayout>
+
+<style lang="scss">
+    .kicker {
+        color: $foreground-muted;
+        font-size: 0.8em;
+    }
+
+    .desktop {
+        display: none;
+    }
+</style>

@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+    width?: "inline" | "breakout" | "full";
+    src: ImageMetadata;
+    alt: string;
+    caption?: string;
+}
+
+const { width = "breakout", src, alt, caption } = Astro.props;
+const widthClass = width === "inline" ? undefined : width;
+
+const sizes = {
+    inline: "(min-width: 40em) 34em, 100vw",
+    breakout: "(min-width: 54em) 50em, 100vw",
+    full: "100vw",
+}[width];
+---
+
+<figure class={widthClass}>
+    <Image {src} {alt} widths={[800, 1600, 2400]} {sizes} />
+    {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style lang="scss">
+    figure img {
+        width: 100%;
+    }
+</style>

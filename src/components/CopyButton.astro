@@ -1,0 +1,109 @@
+---
+import { Copy, Check, X } from "@lucide/astro";
+
+interface Props {
+    toCopy: string;
+    ariaLabel: string;
+    invert?: boolean;
+    noBorder?: boolean;
+}
+
+const { toCopy, ariaLabel, invert, noBorder } = Astro.props;
+---
+
+<button
+    class:list={["copyButton", invert && "invert", noBorder && "noBorder"]}
+    id="copyButton"
+    data-copy={toCopy}
+    type="button"
+    aria-label={ariaLabel}
+>
+    <Copy class="copy" />
+    <Check class="check" />
+    <X class="cross" />
+</button>
+
+<style lang="scss">
+    .copyButton {
+        display: inline-flex;
+        align-items: center;
+        width: max-content;
+        gap: 0.35em;
+        padding: 0.5em;
+        background: none;
+        border: 1px solid $foreground;
+        color: $foreground;
+        border-radius: 0.25em;
+        transition: 0.1s ease-in-out;
+        transition-property: border, color, background-color;
+
+        :global(svg) {
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            color: $background;
+            background-color: $accent;
+            border-color: rgba(0, 0, 0, 0);
+        }
+    }
+
+    .copyButton.invert {
+        border-color: $background;
+        color: $background;
+
+        &:hover {
+            color: $foreground;
+            background-color: $accent-invert;
+        }
+    }
+
+    .copyButton.noBorder {
+        border: none;
+    }
+
+    .copyButton:not(.success):not(.fail) .check,
+    .copyButton:not(.success):not(.fail) .cross {
+        display: none;
+    }
+
+    .copyButton.success .cross,
+    .copyButton.success .copy {
+        display: none;
+    }
+
+    .copyButton.fail .check,
+    .copyButton.fail .copy {
+        display: none;
+    }
+</style>
+
+<script>
+    document
+        .querySelectorAll<HTMLButtonElement>("#copyButton")
+        .forEach((button) => {
+            if (!navigator.clipboard) return;
+
+            button.hidden = false;
+
+            let timeout: number;
+
+            button.addEventListener("click", async () => {
+                try {
+                    await navigator.clipboard.writeText(button.dataset.copy!);
+
+                    button.classList.add("success");
+                } catch {
+                    button.classList.remove("success");
+                    button.classList.add("fail");
+                }
+
+                clearTimeout(timeout);
+
+                timeout = window.setTimeout(() => {
+                    button.classList.remove("fail");
+                    button.classList.remove("success");
+                }, 2000);
+            });
+        });
+</script>

@@ -25,3 +25,11 @@
   source: https://github.com/Instrument/instrument-sans
   licence: SIL OFL 1.1
   licenceUrl: https://openfontlicense.org
+
+- id: fonts/source-code-pro
+  type: font
+  title: Source Code Pro
+  author: Paul D. Hunt
+  source: https://github.com/adobe-fonts/source-code-pro
+  licence: SIL OFL 1.1
+  licenceUrl: https://openfontlicense.org

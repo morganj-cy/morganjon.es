@@ -14,12 +14,16 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@lucide/astro": "^1.94.0",
     "astro": "^7.5.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "sass-embedded": "^2.2.0"
+    "sass-embedded": "^2.2.0",
+    "wrangler": "^4.177.0"
   }
 }

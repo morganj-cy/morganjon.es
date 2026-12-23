@@ -1,25 +1,30 @@
 ---
 import Link from "@components/Link.astro";
 
-const socialLinks = [
-    { name: "X", href: "https://x.com/morganj_cy" },
-    { name: "LinkedIn", href: "https://www.linkedin.com/in/morganjon-es" },
-    { name: "GitHub", href: "https://github.com/morganj-cy" },
+const path = "/" + (Astro.url.pathname.split("/").filter((x) => x)[0] ?? "");
+const isActive = (href: string) => path.startsWith(href);
+
+const pages = [
+    { name: "Blog", href: "/blog" },
+    { name: "Notes", href: "/note" },
+    { name: "Contact", href: "/contact" },
 ];
 ---
 
 <nav class="nav">
-    <div class="name">Morgan Jones</div>
-    <div class="socialLinks">
-        {socialLinks.map(({ name, href }) => (
-            <div class="socialLinkContainer">
+    <a href="/" class="name dotted">
+        Morgan Jones
+    </a>
+    <div class="navLinks">
+        {pages.map(({ name, href }) => (
+            <div class="navLinkContainer">
                 <Link
                     {href}
-                    className="socialLink"
+                    className="navLink"
                     font="serif"
                     noSymbol
-                    monochrome
-                    noUnderline
+                    monochrome={!isActive(href)}
+                    aria-current={isActive(href) ? "page" : undefined}
                 >
                     {name}
                 </Link>
@@ -32,26 +37,80 @@ const socialLinks = [
     .nav {
         display: grid;
         grid-template-columns: auto auto;
-        min-height: 3.1em;
+        min-height: clamp(3.1em, 1.3em + 9vw, 5.3em);
+
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+
+        z-index: 9999;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+
+            width: 100vw;
+            height: 125%;
+
+            z-index: -1;
+            pointer-events: none;
+
+            background: linear-gradient(
+                to bottom,
+                rgb(from #{$background} r g b / 100%) 0%,
+                rgb(from #{$background} r g b / 100%) 25%,
+                rgb(from #{$background} r g b / 99%) 35%,
+                rgb(from #{$background} r g b / 96%) 45%,
+                rgb(from #{$background} r g b / 91%) 55%,
+                rgb(from #{$background} r g b / 83%) 62%,
+                rgb(from #{$background} r g b / 72%) 69%,
+                rgb(from #{$background} r g b / 58%) 75%,
+                rgb(from #{$background} r g b / 43%) 81%,
+                rgb(from #{$background} r g b / 29%) 86%,
+                rgb(from #{$background} r g b / 17%) 90%,
+                rgb(from #{$background} r g b / 8%) 94%,
+                rgb(from #{$background} r g b / 2%) 97%,
+                rgb(from #{$background} r g b / 0%) 100%
+            );
+        }
     }
 
-    .socialLinks {
+    .navLinks {
         display: flex;
         justify-self: flex-end;
     }
 
-    .socialLink {
+    .navLink {
         display: block;
         padding: 0.55em 0.5em;
+
+        &.active {
+            color: $accent !important;
+        }
+
+        &::after {
+            background-color: $accent;
+            opacity: 0;
+        }
+
+        &:hover::after {
+            opacity: 1;
+        }
     }
 
     .name {
         font-family: $instrument-serif;
         font-size: 1.33em;
+        color: $foreground;
+        text-decoration: none;
     }
 
     .name,
-    .socialLinks {
+    .navLinks {
         align-self: center;
     }
 </style>

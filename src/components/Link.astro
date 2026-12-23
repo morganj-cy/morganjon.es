@@ -1,4 +1,5 @@
 ---
+import { Mail } from "@lucide/astro";
 import { ExternalLink } from "@lucide/astro";
 import type { HTMLAttributes } from "astro/types";
 
@@ -6,8 +7,11 @@ type Props = HTMLAttributes<"a"> & {
     noSymbol?: boolean;
     font?: "serif" | "sans";
     monochrome?: boolean;
+    monochromeInvert?: boolean;
     className?: string;
     noUnderline?: boolean;
+
+    leadingIcon?: typeof Mail;
 };
 
 const {
@@ -15,9 +19,11 @@ const {
     target,
     noSymbol,
     monochrome = false,
+    monochromeInvert = false,
     noUnderline = false,
     className,
     font = "sans",
+    leadingIcon: LeadingIcon,
     ...rest
 } = Astro.props;
 
@@ -29,15 +35,135 @@ const finalTarget = target ?? (isExternal ? "_blank" : undefined);
 const opensNewTab = finalTarget === "_blank";
 ---
 
-<!-- prettier-ignore -->
-<a class:list={["link", font, monochrome ? "monochrome" : "regular", className, noUnderline ? "no-underline" : undefined ]} href={href} rel={isExternal ? "external" : undefined} target={finalTarget} {...rest}><span class="link-text"><slot /></span>{isExternal && !noSymbol && <ExternalLink class="link-icon" />}{opensNewTab && <span class="sr-only"> (opens in a new tab)</span>}</a>
+<a
+    class:list={[
+        "link",
+        font,
+        monochrome && "monochrome",
+        monochromeInvert && "monochromeInvert",
+        className,
+        noUnderline ? "no-underline" : undefined,
+    ]}
+    href={href}
+    rel={isExternal ? "external" : undefined}
+    target={finalTarget}
+    {...rest}
+>
+    {LeadingIcon && (
+        <span class="link-icon" aria-hidden="true">
+            <LeadingIcon class="icon-default" />
+            <span class="icon-wipe">
+                <LeadingIcon class="icon-inverted" />
+            </span>
+        </span>
+    )}
+    <span class="link-text">
+        <slot />
+    </span>
+    {isExternal && !noSymbol && (
+        <span class="link-icon" aria-hidden="true">
+            <ExternalLink class="icon-default" />
+            <span class="icon-wipe">
+                <ExternalLink class="icon-inverted" />
+            </span>
+        </span>
+    )}
+    {opensNewTab && <span class="sr-only"> (opens in a new tab)</span>}
+</a>
+
+<script>
+    function updateIcon(link: HTMLAnchorElement) {
+        const icon = link.querySelector<HTMLElement>(".link-icon");
+        const wipe = link.querySelector<HTMLElement>(".icon-wipe");
+        const svg = wipe?.querySelector("svg");
+
+        if (!icon || !wipe || !svg) return;
+
+        const iconRect = icon.getBoundingClientRect();
+        const fragments = Array.from(link.getClientRects());
+
+        const linkRect =
+            fragments.find(
+                (rect) =>
+                    iconRect.top + iconRect.height / 2 >= rect.top &&
+                    iconRect.top + iconRect.height / 2 <= rect.bottom &&
+                    iconRect.left + iconRect.width / 2 >= rect.left &&
+                    iconRect.left + iconRect.width / 2 <= rect.right,
+            ) ?? fragments.at(-1);
+
+        if (!linkRect) return;
+
+        const offset = iconRect.top - linkRect.top;
+
+        wipe.style.top = `${-offset}px`;
+        wipe.style.bottom = "auto";
+        wipe.style.height = `${linkRect.height}px`;
+
+        svg.style.top = `${offset}px`;
+    }
+
+    const links = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>(
+            "a.link:not(.no-underline):has(.icon-wipe)",
+        ),
+    );
+
+    function updateIcons() {
+        links.forEach(updateIcon);
+    }
+
+    const observer = new ResizeObserver(updateIcons);
+
+    links.forEach((link) => {
+        observer.observe(link);
+        observer.observe(link.querySelector(".link-icon")!);
+    });
+
+    observer.observe(document.body);
+
+    window.addEventListener("resize", updateIcons);
+    document.fonts.ready.then(updateIcons);
+
+    updateIcons();
+</script>
 
 <style lang="scss">
+    $link-easing: cubic-bezier(0.489, 0.445, 0.113, 0.998);
+    // $link-easing: ease-out;
+    $link-duration: 0.3s;
+
     .link-icon {
+        position: relative;
+        display: inline-block;
         width: 0.8em;
         height: 0.8em;
         margin-left: 0.1em;
         vertical-align: -0.05em;
+
+        :global(svg) {
+            display: block;
+            width: 0.8em;
+            height: 0.8em;
+        }
+    }
+
+    .icon-wipe {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        color: $background;
+
+        clip-path: inset(calc(100% - 0.05em) 0 0 0);
+        transition: clip-path $link-duration $link-easing;
+
+        :global(svg) {
+            position: absolute;
+            left: 0;
+        }
+    }
+
+    .monochromeInvert .icon-wipe {
+        color: $foreground;
     }
 
     // Visually hide, keep visible to screen readers
@@ -54,12 +180,9 @@ const opensNewTab = finalTarget === "_blank";
         color: $accent;
         text-decoration: none;
         padding-inline: 0.1em;
-        margin-inline: -0.1em;
 
-        position: relative;
-        width: fit-content;
-
-        transition: all 0.3s cubic-bezier(0.557, 0.525, 0.486, 1.086);
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
 
         &.sans {
             font-family: $instrument-sans;
@@ -69,38 +192,58 @@ const opensNewTab = finalTarget === "_blank";
             font-family: $instrument-serif;
         }
 
-        &:not(.no-underline)::after {
-            content: "";
-            width: 100%;
-            height: 0.05em;
-
-            background: $accent;
-
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            z-index: -1;
-
-            transition: all 0.3s cubic-bezier(0.557, 0.525, 0.486, 1.086);
-        }
-
-        &:not(.no-underline):hover {
-            color: $background;
-
-            &::after {
-                height: 100%;
-            }
-        }
-
         &.monochrome {
             color: $foreground;
+        }
 
-            &::after {
-                background: $foreground;
+        &.monochromeInvert {
+            color: $background;
+        }
+
+        &:not(.no-underline) {
+            background-image:
+                linear-gradient($background, $background),
+                linear-gradient($accent, $accent),
+                linear-gradient($accent, $accent);
+
+            background-size:
+                100% 0.05em,
+                100% 100%,
+                100% 0.05em;
+
+            background-position: left bottom;
+            background-repeat: no-repeat;
+
+            -webkit-background-clip: text, text, padding-box;
+            background-clip: text, text, padding-box;
+            -webkit-text-fill-color: transparent;
+
+            transition: background-size $link-duration $link-easing;
+
+            &.monochrome {
+                background-image:
+                    linear-gradient($background, $background),
+                    linear-gradient($foreground, $foreground),
+                    linear-gradient($foreground, $foreground);
             }
 
-            &:not(.no-underline):hover {
-                color: $background;
+            &.monochromeInvert {
+                background-image:
+                    linear-gradient($foreground, $foreground),
+                    linear-gradient($background, $background),
+                    linear-gradient($background, $background);
+            }
+
+            &:hover,
+            &:focus-visible {
+                background-size:
+                    100% 100%,
+                    100% 100%,
+                    100% 100%;
+
+                .icon-wipe {
+                    clip-path: inset(0);
+                }
             }
         }
     }

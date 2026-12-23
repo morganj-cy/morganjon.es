@@ -1,5 +1,5 @@
 @use "vars" as *;
-@import "./fonts.css";
+@use "sass:color";
 
 *,
 *::before,
@@ -11,12 +11,20 @@
 
 html {
     font-size: 112.5%;
+    text-wrap: pretty;
+    hyphens: manual;
+    overflow-wrap: anywhere;
 }
 
-body {
+.body {
     font-family: $instrument-sans;
     background-color: $background;
     color: $foreground;
+
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 h1,
@@ -27,28 +35,28 @@ h5,
 h6 {
     line-height: 1.15;
     margin-block: 0 0.3em;
+    text-wrap: balance;
 }
 
-* + :is(h1, h2, h3, h4, h5, h6) {
+:not(.prose) + * + :is(h1, h2, h3, h4, h5, h6) {
     margin-block-start: 1.25em;
 }
 
-// Unchanged
 h1 {
     font-family: $instrument-serif;
-    font-size: 2.5em;
+    font-size: clamp(2em, 1.75em + 1.125vw, 2.5em);
     font-weight: 400;
 }
 
 h2 {
     font-family: $instrument-serif;
-    font-size: 1.75em;
+    font-size: clamp(1.5em, 1.375em + 0.5625vw, 1.75em);
     font-weight: 400;
 }
 
 h3 {
     font-family: $instrument-sans;
-    font-size: 1.2em;
+    font-size: clamp(1.1em, 1.05em + 0.225vw, 1.2em);
     font-weight: 600;
 }
 
@@ -57,6 +65,153 @@ h5,
 h6 {
     font-family: $instrument-sans;
     font-size: 1em;
+    font-weight: 600;
+}
+
+p + p,
+p + ul,
+ul + p {
+    margin-block-start: 1em;
+}
+
+li + li {
+    margin-block-start: 0.25em;
+}
+
+ul,
+ol {
+    list-style-position: outside;
+    padding-inline-start: 1.25em;
+}
+
+b {
+    font-weight: 600;
+}
+
+button {
+    font-family: $instrument-sans;
+    font-size: 1em;
+}
+
+.dotted::after {
+    content: "." / ""; // the "" after the slash hides it from screen readers
+    color: $accent;
+}
+
+.dotted-invert::after {
+    content: "." / ""; // the "" after the slash hides it from screen readers
+    color: $accent-invert;
+}
+
+.body {
+    display: grid;
+    grid-template-columns:
+        [full-start] minmax($gutter, 1fr)
+        [breakout-start] minmax(0, $breakout)
+        [content-start] min(100% - #{$gutter} * 2, #{$content-width})
+        [content-end]
+        minmax(0, $breakout) [breakout-end]
+        minmax($gutter, 1fr) [full-end];
+    align-content: start; // keeps rows at the top rather than stretching them
+    min-height: 100dvh; // dvh copes with mobile toolbars appearing and disappearing
+}
+
+// Nav, content and anything else sit in the text column by default
+.body > * {
+    grid-column-start: content-start;
+    grid-column-end: content-end;
+}
+
+// .content spans the full width but reuses the body's columns
+.body > .content {
+    grid-column-start: full-start;
+    grid-column-end: full-end;
+    align-content: start;
+    @include layout-grid;
+}
+
+.content {
+    padding-top: 0.25em;
+}
+
+// Post bodies: give the article class="prose full" so it spans the grid
+.prose {
+    @include layout-grid;
+
+    // Space between blocks. Grid margins don't overlap, so only use space above.
+    > * + * {
+        margin-block-start: 1em;
+    }
+}
+
+img,
+picture,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+img,
+picture,
+video {
+    border: 1px solid rgb(from #{$foreground} r g b / 0.25);
+}
+
+::selection {
+    background-color: $foreground;
+    color: $background;
+}
+
+pre {
+    padding: 1em;
+    font-family: $source-code-pro;
+}
+
+.lucide {
+    width: 1em;
+    height: 1em;
+}
+
+table {
+    border-collapse: collapse;
+
+    tbody {
+        tr:nth-child(odd) {
+            background-color: $background-alt;
+        }
+    }
+}
+
+.tableContainer {
+    max-width: 100%;
+    overflow-x: auto;
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        white-space: nowrap;
+    }
+}
+
+td:last-child {
+    width: 1%;
+    white-space: nowrap;
+    text-align: end;
+}
+
+th,
+td {
+    padding: 0.25em;
+    text-align: left;
+}
+
+th {
     font-weight: 600;
 }
 

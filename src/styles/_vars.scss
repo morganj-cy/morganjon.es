@@ -1,4 +1,5 @@
 @use "sass:math";
+@use "sass:list";
 
 @function rem($px) {
     @return math.div($px, 18) * 1rem;
@@ -6,17 +7,71 @@
 
 $instrument-sans: var(--font-instrument-sans);
 $instrument-serif: var(--font-instrument-serif);
+$source-code-pro: var(--font-source-code-pro);
 
 $black: #0f0f0f;
+$black-muted: #4a4a4a;
+$black-alt: #1f1f1f;
+
 $white: #fafafa;
+$white-muted: #bfbfbf;
+$white-alt: #e9e9e9;
+
 $accent-dark: #7ef59f;
 $accent-light: #3a7d4d;
 
 $accent: light-dark($accent-light, $accent-dark);
+$accent-invert: light-dark($accent-dark, $accent-light);
 $background: light-dark($white, $black);
-$foreground: light-dark($black, $white);
+$background-muted: light-dark($white-muted, $black-muted);
+$background-alt: light-dark($white-alt, $black-alt);
 
-$content-width: 65ch;
+$foreground: light-dark($black, $white);
+$foreground-muted: light-dark($black-muted, $white-muted);
+
+$breakout: 8rem;
+$content-width: 34em;
 $gutter-min: 1rem;
 $gutter-max: 1.5rem;
 $gutter: clamp(#{$gutter-min}, 5vw, #{$gutter-max});
+
+// Lets an element's children use the page's content / breakout / full columns
+@mixin layout-grid {
+    display: grid;
+    grid-template-columns: subgrid;
+
+    > * {
+        grid-column-start: content-start;
+        grid-column-end: content-end;
+    }
+
+    > .breakout {
+        grid-column-start: breakout-start;
+        grid-column-end: breakout-end;
+
+        // Once the breakout columns have shrunk away, go edge to edge instead
+        @media (max-width: 42em) {
+            grid-column-start: full-start;
+            grid-column-end: full-end;
+        }
+    }
+
+    > .full {
+        grid-column-start: full-start;
+        grid-column-end: full-end;
+    }
+}
+
+@function text-shadow-spread($spread, $blur, $color, $steps: 16) {
+    $shadows: ();
+
+    @for $i from 0 to $steps {
+        $angle: math.div(360deg, $steps) * $i;
+        $x: math.cos($angle) * $spread;
+        $y: math.sin($angle) * $spread;
+
+        $shadows: list.append($shadows, $x $y $blur $color, comma);
+    }
+
+    @return $shadows;
+}

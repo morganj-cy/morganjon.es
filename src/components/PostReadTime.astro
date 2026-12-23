@@ -1,0 +1,30 @@
+---
+import { calculateReadTime } from "@utils/calculateReadTime";
+import { formatDuration } from "@utils/formatDuration";
+import { Clock } from "@lucide/astro";
+
+type Props = {
+    body: string;
+} & ({ left?: never; right: true } | { left: true; right?: never }) &
+    ({ long?: never; short: true } | { long: true; short?: never });
+
+const { body, left, right, long, short } = Astro.props;
+
+const readTime = calculateReadTime(body);
+const readDuration = formatDuration(readTime);
+---
+
+<span class="readTime">
+    {left && <Clock />}
+    {long && readDuration.formattedLong}
+    {short && readDuration.formattedShort} read
+    {right && <Clock />}
+</span>
+
+<style lang="scss">
+    .readTime {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35em;
+    }
+</style>

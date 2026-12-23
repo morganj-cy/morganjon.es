@@ -1,0 +1,18 @@
+---
+interface Props {
+    tag: string;
+}
+
+const { tag } = Astro.props;
+---
+
+<span class="tag">{tag}</span>
+
+<style lang="scss">
+    .tag {
+        display: inline-block;
+        padding: 0.33em;
+        border: 1px solid $foreground-muted;
+        color: $foreground-muted;
+    }
+</style>

@@ -1,0 +1,83 @@
+---
+import Link from "@components/Link.astro";
+
+const startYear = 2026;
+const currentYear = new Date().getFullYear();
+const copyrightYears =
+    currentYear > startYear ? `${startYear}–${currentYear}` : `${startYear}`;
+---
+
+<footer class="footer">
+    <div class="linkContainer">
+        <Link className="link" href="https://x.com/morganj_cy">
+            Twitter
+        </Link>
+        <Link className="link" href="https://github.com/morganj-cy">
+            GitHub
+        </Link>
+        <Link className="link" href="https://www.linkedin.com/in/morganjon-es/">
+            LinkedIn
+        </Link>
+        <Link className="link" href="/contact">
+            Contact
+        </Link>
+    </div>
+    <div class="linkContainer">
+        <Link className="link" href="/privacy-policy" monochrome>
+            Privacy
+        </Link>
+        <Link className="link" href="/rss-feeds" monochrome>
+            RSS Feeds
+        </Link>
+        <Link
+            className="link"
+            href="http://github.com/morganj-cy/morganjon.es"
+            monochrome
+        >
+            Source Code
+        </Link>
+    </div>
+    <span class="copyright">
+        © <span id="copyrightYear">{copyrightYears}</span> Morgan Jones. All
+        rights reserved.
+    </span>
+</footer>
+
+<script is:inline>
+    const copyrightYear = document.getElementById("copyrightYear");
+    const startYear = 2026;
+    const currentYear = new Date().getFullYear();
+    copyrightYear.innerText =
+        currentYear > startYear
+            ? `${startYear}–${currentYear}`
+            : `${startYear}`;
+</script>
+
+<style lang="scss">
+    .footer {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: $gutter;
+        margin-top: 1em;
+        gap: 1em;
+
+        font-size: 0.8em;
+    }
+
+    .linkContainer {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .link {
+        padding: 1em;
+    }
+
+    .copyright {
+        color: $foreground-muted;
+        text-align: center;
+    }
+</style>

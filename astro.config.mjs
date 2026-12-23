@@ -3,6 +3,8 @@ import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import sitemap from "@astrojs/sitemap";
 
+import mdx from "@astrojs/mdx";
+
 const NODE_ENV = process.env.NODE_ENV;
 
 const __filename = fileURLToPath(import.meta.url);
@@ -10,13 +12,18 @@ const __dirname = dirname(__filename);
 const stylesPath = join(__dirname, "src/styles");
 
 export default defineConfig({
-  integrations: [sitemap()],
+  integrations: [sitemap(), mdx()],
+
+  redirects: {
+    "/": "/blog",
+  },
 
   site:
     NODE_ENV === "development"
       ? "http://localhost:4321"
       : "https://morganjon.es",
   trailingSlash: "never",
+  output: "static",
 
   vite: {
     css: {
@@ -74,6 +81,30 @@ export default defineConfig({
             style: "italic",
             src: [
               "./src/assets/third-party/fonts/instrument-sans/InstrumentSans-Italic-Variable.woff2",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: "Source Code Pro",
+      cssVariable: "--font-source-code-pro",
+      fallbacks: ["monospace"],
+      options: {
+        variants: [
+          {
+            weight: "200 900",
+            style: "normal",
+            src: [
+              "./src/assets/third-party/fonts/source-code-pro/SourceCodePro.woff2",
+            ],
+          },
+          {
+            weight: "200 900",
+            style: "normal",
+            src: [
+              "./src/assets/third-party/fonts/source-code-pro/SourceCodePro-Italic.woff2",
             ],
           },
         ],

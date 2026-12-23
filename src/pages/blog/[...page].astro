@@ -1,0 +1,27 @@
+---
+import Link from "@components/Link.astro";
+import PostIndex from "@components/PostIndex.astro";
+import { getPosts } from "@utils/getPosts";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async ({ paginate }) => {
+    const posts = await getPosts("blog");
+    return paginate(posts, { pageSize: 15 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<PostIndex
+    head={{
+        title: "Blog",
+        description: "Welcome in!",
+    }}
+    title="Blog"
+    {page}
+>
+    <p>
+        Researched writing about topics I’m interested in. For more personal
+        writing, see my <Link href="/note">Notes</Link>.
+    </p>
+</PostIndex>

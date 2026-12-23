@@ -1,0 +1,98 @@
+---
+import PostTag from "@components/PostTag.astro";
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "@utils/formatDate";
+
+type Props = CollectionEntry<"blog">;
+
+const {
+    id,
+    data: { title, description, published, tags, updated, kind },
+} = Astro.props;
+---
+
+<div class="postContainer">
+    <div class="postContent">
+        <div class="publishDate">
+            {formatDate(published)}{" "}
+            {updated ? <i>{`(Updated ${formatDate(updated)})`}</i> : undefined}
+        </div>
+        <div class="postInfo">
+            <h2 class="postTitle">
+                <a class="postLink" href={`/${kind}/${id}`}>
+                    {title}
+                </a>
+            </h2>
+            <p class="description">{description}</p>
+        </div>
+        <div class="tags">
+            {tags.map((tag: string) => (
+                <PostTag {tag} />
+            ))}
+        </div>
+    </div>
+</div>
+
+<style lang="scss">
+    .postContainer {
+        position: relative;
+        border-left: 0.2em solid $foreground-muted;
+
+        transition: border 0.1s ease-in-out;
+
+        display: flex;
+        padding: 0.5em;
+        margin-block-start: 1.4em;
+
+        // Green border on hover, and when the link has keyboard focus
+        &:hover,
+        &:focus-within {
+            border-left-color: $accent;
+        }
+    }
+
+    .postLink {
+        color: inherit; // looks like a title, not a link
+        text-decoration: none;
+
+        // An invisible layer covering the whole card
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        // The card's border shows focus, so the default outline isn't needed
+        &:focus-visible {
+            outline: none;
+        }
+    }
+
+    .postContent,
+    .postInfo {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+    }
+
+    .postContent {
+        gap: 0.5em;
+    }
+
+    .publishDate,
+    .description {
+        color: $foreground-muted;
+    }
+
+    .publishDate {
+        font-size: 0.8em;
+    }
+
+    .tags {
+        display: flex;
+        gap: 0.6em;
+    }
+</style>

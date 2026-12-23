@@ -1,0 +1,111 @@
+---
+import MainLayout from "@components/MainLayout.astro";
+import Link from "@components/Link.astro";
+import CopyButton from "@components/CopyButton.astro";
+
+const url = Astro.site;
+const feeds = {
+    combo: new URL("/feed.xml", `${url}`).href,
+    blog: new URL("/blog/feed.xml", `${url}`).href,
+    notes: new URL("/notes/feed.xml", `${url}`).href,
+};
+---
+
+<MainLayout title="RSS Feeds" description="The different RSS feeds I offer.">
+    <h1 class="dotted">RSS Feeds</h1>
+    <p>
+        My writing falls into two categories. <Link href="/blog">Blog</Link>{" "}
+        posts are more considered, researched pieces, while{" "}
+        <Link href="/notes">Notes</Link> are more personal, occasionally
+        emotional, and often just me thinking out loud. You can subscribe to
+        either individually, or follow both in one feed.
+    </p>
+
+    <h2>Feed URLs</h2>
+    <div class="tableContainer">
+        <table>
+            <tr>
+                <td>Blog</td>
+                <td>
+                    <Link href={feeds.blog}>{feeds.blog}</Link>
+                </td>
+                <td>
+                    <CopyButton
+                        toCopy={feeds.blog}
+                        ariaLabel="Copy blog feed to clipboard"
+                    />
+                </td>
+            </tr>
+            <tr>
+                <td>Notes</td>
+                <td>
+                    <Link href={feeds.notes}>{feeds.notes}</Link>
+                </td>
+                <td>
+                    <CopyButton
+                        toCopy={feeds.notes}
+                        ariaLabel="Copy notes feed to clipboard"
+                    />
+                </td>
+            </tr>
+            <tr>
+                <td>Combined</td>
+                <td>
+                    <Link href={feeds.combo}>{feeds.combo}</Link>
+                </td>
+                <td>
+                    <CopyButton
+                        toCopy={feeds.combo}
+                        ariaLabel="Copy combined feed to clipboard"
+                    />
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <h3>What is RSS?</h3>
+    <p>
+        <Link href="https://en.wikipedia.org/wiki/RSS?googsrc=ai-uk">RSS</Link>
+        (Really Simple Syndication) is a way to keep up with websites, blogs,
+        and other publications, all in one place.
+    </p>
+    <p>
+        It's esentially a feed of posts you can create yourself, with no
+        algorithm telling you what you should be seeing. I don't need your email
+        address or name. And there's no need to keep checking my website for new
+        posts. That's what the feed is for!
+    </p>
+    <p>
+        The RSS reader I use is called{" "}
+        <b>
+            <Link href="https://software.charliemonroe.net/cmrss">CMRSS</Link>
+        </b>{" "}
+        (also available on{" "}
+        <Link href="https://setapp.com/apps/cmrss">Setapp</Link>), which is only
+        available for iPhone, iPad and Mac. I've also heard good things about:
+    </p>
+    <ul>
+        <li>
+            <b>
+                <Link href="https://netnewswire.com">NetNewsWire</Link>
+            </b>{" "}
+            (iPhone, iPad, Mac; Free)
+        </li>
+        <li>
+            <b>
+                <Link href="https://www.feedflow.dev">FeedFlow</Link>
+            </b>{" "}
+            (Android, iPhone, iPad, Mac, Windows, Linux Flatpak)
+        </li>
+        <li>
+            <b>
+                <Link href="https://www.inoreader.com/">Inoreader</Link>
+            </b>{" "}
+            (Web, iPhone, iPad, Android; free tier supports up to 150 feeds)
+        </li>
+    </ul>
+    <p>
+        Once you've picked a reader, just copy one of the feed URLs above and
+        paste it into your reader's subscription field. That's it!
+    </p>
+</MainLayout>

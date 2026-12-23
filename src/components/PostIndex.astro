@@ -1,0 +1,78 @@
+---
+import BlogPost from "@components/BlogPost.astro";
+import MainLayout from "@components/MainLayout.astro";
+import type { ComponentProps } from "astro/types";
+import type { CollectionEntry } from "astro:content";
+import type { Page } from "astro";
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
+
+interface Props {
+    page: Page<CollectionEntry<"blog">>;
+    head: ComponentProps<typeof MainLayout>;
+    title: string;
+}
+
+const { head, page, title } = Astro.props;
+---
+
+<MainLayout {...head}>
+    <h1 class="dotted">{title}</h1>
+    <slot />
+    {page.data.map((post) => (
+        <BlogPost {...post} />
+    ))}
+
+    <div
+        class:list={[
+            "pagination",
+            [page.url.next, page.url.prev].filter((x) => x).length === 0
+                ? "disabled"
+                : "active",
+        ]}
+    >
+        <a
+            href={page.url.prev}
+            class:list={[
+                "pageControl",
+                page.currentPage === 1 ? "disabled" : "active",
+            ]}
+        >
+            <ArrowLeft />
+        </a>
+        <span class:list={["pageIndicator", ,]}>
+            Page {page.currentPage}/{page.lastPage}
+        </span>
+        <a
+            href={page.url.next}
+            class:list={[
+                "pageControl",
+                page.currentPage === page.lastPage ? "disabled" : "active",
+            ]}
+        >
+            <ArrowRight />
+        </a>
+    </div>
+</MainLayout>
+
+<style lang="scss">
+    .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 1em;
+    }
+
+    .pageControl {
+        display: flex;
+        padding: 1em;
+        color: $foreground;
+    }
+
+    .disabled {
+        visibility: hidden;
+    }
+
+    .pagination.disabled {
+        display: none;
+    }
+</style>
